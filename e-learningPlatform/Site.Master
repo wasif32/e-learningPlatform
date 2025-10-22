@@ -1,0 +1,191 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="e_learningPlatform.Site" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>EduAdmin - Learning Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        :root {
+            --sidebar-bg: hsl(230 35% 12%);
+            --sidebar-fg: hsl(220 15% 85%);
+            --sidebar-border: hsl(230 25% 20%);
+            --sidebar-accent: hsl(230 35% 18%);
+            --sidebar-accent-fg: hsl(0 0% 100%);
+            --sidebar-primary: hsl(230 60% 55%);
+            --sidebar-accent-secondary: hsl(280 65% 60%);
+        }
+
+        body, html {
+            margin: 0;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafc;
+        }
+
+        /* FLEX container for layout */
+        .layout {
+            display: flex;
+            flex-direction: row;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar layout */
+        .sidebar {
+            width: 256px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            flex-shrink: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            /* Enable thin scrollbar when content overflows */
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--sidebar-border) var(--sidebar-bg);
+        }
+
+        /* Custom scrollbar styling for WebKit browsers */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--sidebar-bg);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: var(--sidebar-border);
+            border-radius: 3px;
+        }
+
+        /* Header */
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--sidebar-border);
+            flex-shrink: 0;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--sidebar-primary), var(--sidebar-accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-header p {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.25rem;
+        }
+
+        /* Nav */
+        .nav {
+            flex: 1;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--sidebar-fg);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav a:hover {
+            background-color: var(--sidebar-accent);
+        }
+
+        .nav a.active {
+            background-color: var(--sidebar-accent);
+            color: var(--sidebar-accent-fg);
+            font-weight: 500;
+        }
+
+        .nav i {
+            font-size: 1.25rem;
+        }
+
+        /* Content area */
+        .content {
+            margin-left: 256px;
+            background-color: #f9fafc;
+            overflow-y: auto;
+            min-height: 100vh;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h1>EduAdmin</h1>
+                    <p>Learning Platform</p>
+                </div>
+
+                <nav class="nav">
+                    <asp:HyperLink NavigateUrl="~/Dashboard.aspx" runat="server">
+                        <i class="ri-dashboard-2-line"></i> Dashboard
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/MasterCourses.aspx" runat="server">
+                        <i class="ri-book-2-line"></i> Master Courses
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/SubCourses.aspx" runat="server">
+                        <i class="ri-stack-line"></i> Sub Courses
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/Topics.aspx" runat="server">
+                        <i class="ri-file-list-3-line"></i> Topics
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/Materials.aspx" runat="server">
+                        <i class="ri-folder-3-line"></i> Materials
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/Subscriptions.aspx" runat="server">
+                        <i class="ri-bank-card-line"></i> Subscriptions
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/Users.aspx" runat="server">
+                        <i class="ri-user-3-line"></i> Users
+                    </asp:HyperLink>
+                    <asp:HyperLink NavigateUrl="~/Transactions.aspx" runat="server">
+                        <i class="ri-bill-line"></i> Transactions
+                    </asp:HyperLink>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+    </form>
+
+    <script>
+        // Highlight active link
+        const links = document.querySelectorAll('.nav a');
+        const pathParts = window.location.pathname.toLowerCase().split('/');
+        const currentFilename = pathParts[pathParts.length - 1];
+
+        links.forEach(link => {
+            const linkPathParts = link.getAttribute('href').toLowerCase().split('/');
+            const linkFilename = linkPathParts[linkPathParts.length - 1];
+            if (linkFilename === currentFilename) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
